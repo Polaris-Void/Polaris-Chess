@@ -12,7 +12,7 @@
 [![telemetry](https://img.shields.io/badge/telemetry-none-0b7d72)](#privacy)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-`v5 · 3 piece sets · 4 board themes · 7 time controls · ≈820 KB`
+`V6 · 3 piece sets · 4 board themes · 7 time controls · ≈819 KiB`
 
 **[▶ Play online](https://polaris-void.github.io/Polaris-Chess/)** ·
 **[⬇ Download Polaris-Chess.html](https://github.com/Polaris-Void/Polaris-Chess/releases/download/V6/Polaris-Chess.html)** ·

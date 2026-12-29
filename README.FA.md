@@ -12,7 +12,7 @@
 [![telemetry](https://img.shields.io/badge/telemetry-none-0b7d72)](#privacy-fa)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-`v5 · ۳ مجموعه مهره · ۴ تم صفحه · ۷ کنترل زمانی · حدود ۸۲۰ کیلوبایت`
+`V6 · ۳ مجموعه مهره · ۴ تم صفحه · ۷ کنترل زمانی · حدود ۸۱۹ کیلوبایت`
 
 **[▶ بازی آنلاین](https://polaris-void.github.io/Polaris-Chess/)** ·
 **[⬇ دانلود Polaris-Chess.html](https://github.com/Polaris-Void/Polaris-Chess/releases/download/V6/Polaris-Chess.html)** ·
