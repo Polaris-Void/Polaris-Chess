@@ -15,7 +15,7 @@
 `v5 · ۳ مجموعه مهره · ۴ تم صفحه · ۷ کنترل زمانی · حدود ۸۲۰ کیلوبایت`
 
 **[▶ بازی آنلاین](https://polaris-void.github.io/Polaris-Chess/)** ·
-**[⬇ دانلود Polaris-Chess.html](https://github.com/Polaris-Void/Polaris-Chess/releases/download/v5/Polaris-Chess.html)** ·
+**[⬇ دانلود Polaris-Chess.html](https://github.com/Polaris-Void/Polaris-Chess/releases/download/V6/Polaris-Chess.html)** ·
 [English](README.md)
 
 <img src="PREVIEW.FA.png" alt="شطرنج سه‌بعدی" width="100%">
@@ -65,7 +65,7 @@
 
 **آنلاین:** [polaris-void.github.io/Polaris-Chess](https://polaris-void.github.io/Polaris-Chess/) را باز کنید.
 
-**آفلاین:** فایل [`Polaris-Chess.html`](https://github.com/Polaris-Void/Polaris-Chess/releases/download/v5/Polaris-Chess.html)
+**آفلاین:** فایل [`Polaris-Chess.html`](https://github.com/Polaris-Void/Polaris-Chess/releases/download/V6/Polaris-Chess.html)
 (یا `index.html` همین ریپو) را دانلود و در هر مرورگر مدرنی باز کنید.
 نه نصب، نه سرور، نه شبکه — موتور، فونت و گرافیک همه داخل فایل‌اند.
 

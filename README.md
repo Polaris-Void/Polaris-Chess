@@ -15,7 +15,7 @@
 `v5 · 3 piece sets · 4 board themes · 7 time controls · ≈820 KB`
 
 **[▶ Play online](https://polaris-void.github.io/Polaris-Chess/)** ·
-**[⬇ Download Polaris-Chess.html](https://github.com/Polaris-Void/Polaris-Chess/releases/download/v5/Polaris-Chess.html)** ·
+**[⬇ Download Polaris-Chess.html](https://github.com/Polaris-Void/Polaris-Chess/releases/download/V6/Polaris-Chess.html)** ·
 [فارسی](README.FA.md)
 
 <img src="PREVIEW.png" alt="Polaris Chess — 3D board" width="100%">
@@ -60,7 +60,7 @@
 
 **Online:** open [polaris-void.github.io/Polaris-Chess](https://polaris-void.github.io/Polaris-Chess/).
 
-**Offline:** download [`Polaris-Chess.html`](https://github.com/Polaris-Void/Polaris-Chess/releases/download/v5/Polaris-Chess.html)
+**Offline:** download [`Polaris-Chess.html`](https://github.com/Polaris-Void/Polaris-Chess/releases/download/V6/Polaris-Chess.html)
 (or `index.html` from this repo) and open it in any modern browser.
 No install, no server, no network — the engine, fonts and art are all inside.
 
