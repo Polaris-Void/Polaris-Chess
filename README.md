@@ -45,11 +45,14 @@
   (Ivory & Ebony, Brass & Walnut, Marble & Slate)
 - **Free camera** — drag to orbit, scroll/pinch to zoom, automatic camera
   behind you or behind the side to move, reset and flip
-- **Bilingual EN/FA** with Persian numerals, embedded Vazirmatn, RTL layout
+- **Bilingual EN/FA** with Persian numerals and embedded Vazirmatn; the layout
+  stays locked left-to-right in both languages (Persian text reads right-to-left
+  inside its fixed slots, and nothing mirrors or moves)
 - **Move list in SAN, copy PGN and copy FEN**, captured pieces and material
   balance on the player cards, undo/redo, game speed 0.5×–6×
 - **Procedural WebAudio sound**, fullscreen, in-game rules and shortcut help,
-  full keyboard control, reduced-motion support
+  keyboard shortcuts for camera and game controls (moves are tapped/clicked),
+  reduced-motion support
 - **Your game survives closing the tab** — language, seats, look, clocks and
   the position itself are saved locally and restored
 
