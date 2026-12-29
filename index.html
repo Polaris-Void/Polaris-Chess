@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Chess</title>
 <meta name="theme-color" content="#1c1c22">
 <meta name="color-scheme" content="dark">
@@ -7299,6 +7299,10 @@ async function runTests() {
 /* ───────────────────────────── init ───────────────────────────── */
 function init() {
   loadSave();
+  try { /* deep link: ?lang=fa / #lang=fa (README links) wins over the saved language */
+    const q = new URLSearchParams(location.search).get('lang') || new URLSearchParams(location.hash.slice(1)).get('lang');
+    if (q === 'fa' || q === 'en') G.lang = q;
+  } catch { /* keep the saved/default language */ }
   try {
     initScene();
   } catch (err) {

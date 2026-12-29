@@ -12,9 +12,9 @@
 [![telemetry](https://img.shields.io/badge/telemetry-none-0b7d72)](#privacy-fa)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-`V6 · ۳ مجموعه مهره · ۴ تم صفحه · ۷ کنترل زمانی · حدود ۸۱۹ کیلوبایت`
+`نسخهٔ ۶ · ۳ مجموعه مهره · ۴ تم صفحه · ۷ کنترل زمانی · حدود ۸۱۹ کیلوبایت`
 
-**[▶ بازی آنلاین](https://polaris-void.github.io/Polaris-Chess/)** ·
+**[▶ بازی آنلاین](https://polaris-void.github.io/Polaris-Chess/#lang=fa)** ·
 **[⬇ دانلود Polaris-Chess.html](https://github.com/Polaris-Void/Polaris-Chess/releases/download/V6/Polaris-Chess.html)** ·
 [English](README.md)
 
@@ -63,7 +63,7 @@
 
 ## اجرا
 
-**آنلاین:** [polaris-void.github.io/Polaris-Chess](https://polaris-void.github.io/Polaris-Chess/) را باز کنید.
+**آنلاین:** [polaris-void.github.io/Polaris-Chess](https://polaris-void.github.io/Polaris-Chess/#lang=fa) را باز کنید.
 
 **آفلاین:** فایل [`Polaris-Chess.html`](https://github.com/Polaris-Void/Polaris-Chess/releases/download/V6/Polaris-Chess.html)
 (یا `index.html` همین ریپو) را دانلود و در هر مرورگر مدرنی باز کنید.
