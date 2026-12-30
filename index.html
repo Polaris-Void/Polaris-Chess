@@ -145,7 +145,7 @@ border-inline-start:3px solid var(--ink);background:var(--header-glass);backdrop
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .head-pill{font-size:9.5px;font-weight:700;color:var(--dim);background:var(--surface2);border:1.5px solid var(--ink);border-radius:99px;padding:2px 8px;white-space:nowrap;line-height:1.5}
 /* the lobby is a fixed-height sheet: its body scrolls, the actions stay put */
-#lobby .lobby-card{display:flex;flex-direction:column;max-height:calc(100vh - var(--tbh,60px) - 24px);overflow:hidden}
+#lobby .lobby-card{display:flex;flex-direction:column;max-height:calc(100vh - var(--tbh,60px) - 24px);max-height:calc(100dvh - var(--tbh,60px) - 24px);overflow:hidden}
 #lobby .lobby-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding-inline-end:5px;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
 #lobby .lobby-body::-webkit-scrollbar{width:8px}
 #lobby .lobby-body::-webkit-scrollbar-track{background:transparent}
@@ -6098,16 +6098,31 @@ function initScene() {
   controls.keys = { LEFT: '', UP: '', RIGHT: '', DOWN: '' };
   controls.autoRotateSpeed = .7;
 
+  /* Coalesce resize storms (Android URL-bar, rotation, topbar rewrap):
+     at most one WebGL buffer realloc per frame, and none when the
+     viewport size itself did not change (topbar-only ResizeObserver). */
+  let lastW = 0, lastH = 0, lastTbh = 0, resizeQueued = false;
   const resize = () => {
+    resizeQueued = false;
     const w = window.innerWidth, h = window.innerHeight;
-    camera.aspect = w / h;
-    camera.fov = camera.aspect < .75 ? 54 : camera.aspect < 1.1 ? 46 : 40;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-    document.documentElement.style.setProperty('--tbh', $('topbar').offsetHeight + 'px');
+    if (w !== lastW || h !== lastH) {
+      lastW = w; lastH = h;
+      camera.aspect = w / h;
+      camera.fov = camera.aspect < .75 ? 54 : camera.aspect < 1.1 ? 46 : 40;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    const tbh = $('topbar').offsetHeight;
+    if (tbh !== lastTbh) {
+      lastTbh = tbh;
+      document.documentElement.style.setProperty('--tbh', tbh + 'px');
+    }
   };
-  window.addEventListener('resize', resize);
-  if (window.ResizeObserver) new ResizeObserver(resize).observe($('topbar'));
+  const queueResize = () => {
+    if (!resizeQueued) { resizeQueued = true; requestAnimationFrame(resize); }
+  };
+  window.addEventListener('resize', queueResize);
+  if (window.ResizeObserver) new ResizeObserver(queueResize).observe($('topbar'));
   resize();
   frameCamera(G.viewSide, true);
 
