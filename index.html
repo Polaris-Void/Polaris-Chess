@@ -34,12 +34,12 @@
 }
 *,*::before,*::after{box-sizing:border-box;font-family:'Vazirmatn',Tahoma,'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums;
 user-select:none;-webkit-user-select:none;-ms-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--bg-deep);color:var(--text);font-size:13px;-webkit-font-smoothing:antialiased}
-body{touch-action:none;overscroll-behavior:none}
+html,body{margin:0;height:100%;height:100svh;overflow:hidden;text-size-adjust:100%;-webkit-text-size-adjust:100%;background:var(--bg-deep);color:var(--text);font-size:13px;-webkit-font-smoothing:antialiased}
+body{position:fixed;inset:0;width:100%;touch-action:none;overscroll-behavior:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
-#stage{position:fixed;inset:0;z-index:0}
-#stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#stage{position:fixed;inset:0;height:100%;height:100svh;z-index:0;background:var(--bg-deep);contain:strict}
+#stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none;background:var(--bg-deep);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 /* ambient colour fields drifting behind the glass */
 .aurora{position:fixed;border-radius:50%;filter:blur(64px);pointer-events:none;z-index:1}
 .aurora.a1{width:280px;height:280px;top:-100px;inset-inline-end:-70px;background:radial-gradient(circle,rgba(255,42,95,.34),transparent 68%);animation:driftA 16s ease-in-out infinite alternate}
@@ -145,7 +145,7 @@ border-inline-start:3px solid var(--ink);background:var(--header-glass);backdrop
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .head-pill{font-size:9.5px;font-weight:700;color:var(--dim);background:var(--surface2);border:1.5px solid var(--ink);border-radius:99px;padding:2px 8px;white-space:nowrap;line-height:1.5}
 /* the lobby is a fixed-height sheet: its body scrolls, the actions stay put */
-#lobby .lobby-card{display:flex;flex-direction:column;max-height:calc(100vh - var(--tbh,60px) - 24px);max-height:calc(100dvh - var(--tbh,60px) - 24px);overflow:hidden}
+#lobby .lobby-card{display:flex;flex-direction:column;max-height:calc(100vh - var(--tbh,60px) - 24px);max-height:calc(100svh - var(--tbh,60px) - 24px);overflow:hidden}
 #lobby .lobby-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding-inline-end:5px;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
 #lobby .lobby-body::-webkit-scrollbar{width:8px}
 #lobby .lobby-body::-webkit-scrollbar-track{background:transparent}
@@ -313,10 +313,10 @@ transition:transform .15s,box-shadow .15s}
 .brand{gap:3px}
 .logo-mark{width:41px;height:41px}
 #brandTitle{margin-inline-start:-1px}
-.lobby-card{padding-bottom:30px;max-height:calc(100dvh - 132px)}
+.lobby-card{padding-bottom:30px;max-height:calc(100svh - 132px)}
 .lobby-card .chips:last-of-type{margin-bottom:4px}
 .lobby-card .chip{box-shadow:var(--shadow-sm)}
-@media (max-width:760px){.brand{gap:2px}.logo-mark{width:34px;height:34px}.lobby-card{padding-bottom:26px;max-height:calc(100dvh - 118px)}}
+@media (max-width:760px){.brand{gap:2px}.logo-mark{width:34px;height:34px}.lobby-card{padding-bottom:26px;max-height:calc(100svh - 118px)}}
 
 /* نوشته برند کمی به چپ و نزدیک‌تر به لوگو (فقط افقی) */
 .brand{gap:1px}
@@ -369,6 +369,32 @@ transition:transform .15s,box-shadow .15s}
 .pc-main{justify-content:center}
 @media (max-width:760px){#brandTitle{font-size:19px}}
 
+
+/* Android / touch GPUs: glass blur + drifting aurora over a canvas that
+   repaints every frame forces a full-screen recomposite and the board
+   flickers (same fix as Mench/Marpelle). Coarse pointers get near-opaque
+   panels, no aurora, no backdrop blur. */
+@media (pointer:coarse){
+ :root{--surface:rgba(56,56,68,.94);--surface2:rgba(44,44,54,.96);--header-glass:rgba(33,33,40,.96)}
+ .aurora{display:none}
+ #topbar,#banner,.pc,#speedPop,#logDrawer,.modal,.card,#toast{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .ib{min-width:36px;height:36px}
+ .pc.act{box-shadow:var(--shadow-md-hover),0 0 0 2.5px var(--gold)}
+}
+/* landscape phones / short windows: keep header, player rail and dock
+   compact and off the board (Mench/Marpelle pattern) */
+@media (max-height:540px){
+ #brandTitle{font-size:15px}
+ .logo-mark{width:30px;height:30px}
+ .ib{min-width:32px;height:32px;padding:0 7px}.ib .lbl{display:none}
+ .tsep{display:none}
+ #banner{font-size:12px;padding:5px 12px}
+ #players{inset-block-start:calc(var(--tbh,52px) + 44px);flex-direction:row;width:auto;inset-inline-end:8px;overflow-x:auto;gap:6px;touch-action:pan-x;max-width:calc(100vw - 16px)}
+ .pc{min-width:150px;padding:5px 8px;gap:7px;border-radius:13px}
+ .pc-sub,.pc-cap{display:none}
+ .pc-ava{width:30px;height:30px;flex-basis:30px}
+ #dock{inset-block-end:max(8px,env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body data-phase="lobby">
@@ -6032,13 +6058,16 @@ function updateMarkers() {
 
 function initScene() {
   renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  let dpr = Math.min(window.devicePixelRatio || 1, coarsePointer ? 1.5 : 2);
+  const dprCap = (w, h) => Math.max(.75, Math.min(window.devicePixelRatio || 1, coarsePointer ? 1.5 : 2,
+    Math.sqrt((coarsePointer ? 26e5 : 83e5) / Math.max(1, w * h))));
+  let dpr = dprCap(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(dpr);
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(window.innerWidth, window.innerHeight, false); /* CSS 100% owns display size (Mench/Marpelle pattern) */
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = coarsePointer ? T.PCFShadowMap : T.PCFSoftShadowMap;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = .88;
+  renderer.domElement.setAttribute('aria-label', '3D chess board');
   $('stage').appendChild(renderer.domElement);
   renderer.domElement.addEventListener('webglcontextlost', e => {
     e.preventDefault(); $('fatal').classList.add('show');
@@ -6095,22 +6124,33 @@ function initScene() {
   controls.maxPolarAngle = 1.38;
   controls.target.set(0, .4, 0);
   controls.touches = { ONE: T.TOUCH.ROTATE, TWO: T.TOUCH.DOLLY_PAN };
+  controls.screenSpacePanning = false;   /* pan along the board plane, like Mench/Marpelle */
+  controls.maxTargetRadius = 7;          /* right-drag / two-finger pan can never lose the board */
   controls.keys = { LEFT: '', UP: '', RIGHT: '', DOWN: '' };
   controls.autoRotateSpeed = .7;
 
   /* Coalesce resize storms (Android URL-bar, rotation, topbar rewrap):
      at most one WebGL buffer realloc per frame, and none when the
      viewport size itself did not change (topbar-only ResizeObserver). */
-  let lastW = 0, lastH = 0, lastTbh = 0, resizeQueued = false;
+  let lastW = 0, lastH = 0, lastTbh = 0, resizeQueued = false, resizeForce = false;
   const resize = () => {
     resizeQueued = false;
+    const force = resizeForce; resizeForce = false;
     const w = window.innerWidth, h = window.innerHeight;
-    if (w !== lastW || h !== lastH) {
+    /* Android URL bar show/hide is a height-only resize: reallocating the
+       drawing buffer for it clears the canvas and jumps the board. The
+       stage is 100svh, so keeping the stable buffer stretches nothing;
+       real resizes change the width, are much taller, or arrive forced
+       (rotation / fullscreen). Same guard as Mench/Marpelle. */
+    if ((w !== lastW || h !== lastH) &&
+        (force || !coarsePointer || !lastW || w !== lastW || Math.abs(h - lastH) > 200)) {
       lastW = w; lastH = h;
       camera.aspect = w / h;
       camera.fov = camera.aspect < .75 ? 54 : camera.aspect < 1.1 ? 46 : 40;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      const cap = dprCap(w, h);
+      if (dpr > cap) { dpr = cap; renderer.setPixelRatio(dpr); }
+      renderer.setSize(w, h, false);
     }
     const tbh = $('topbar').offsetHeight;
     if (tbh !== lastTbh) {
@@ -6118,10 +6158,13 @@ function initScene() {
       document.documentElement.style.setProperty('--tbh', tbh + 'px');
     }
   };
-  const queueResize = () => {
+  const queueResize = force => {
+    if (force === true) resizeForce = true;
     if (!resizeQueued) { resizeQueued = true; requestAnimationFrame(resize); }
   };
-  window.addEventListener('resize', queueResize);
+  window.addEventListener('resize', () => queueResize(false), { passive: true });
+  window.addEventListener('orientationchange', () => queueResize(true), { passive: true });
+  document.addEventListener('fullscreenchange', () => queueResize(true));
   if (window.ResizeObserver) new ResizeObserver(queueResize).observe($('topbar'));
   resize();
   frameCamera(G.viewSide, true);
@@ -6895,20 +6938,28 @@ function wireInput() {
       camera.position.copy(controls.target).add(rel.normalize().multiplyScalar(dist));
     };
     if (e.ctrlKey || e.metaKey || e.altKey) return;   // Ctrl+R / Ctrl+U stay the browser's
+    /* A modal (lobby/rules/confirm/win/promotion) owns the keyboard: Space
+       and Enter must activate the focused button and arrows must scroll
+       the sheet, not orbit the board behind it. Same for form fields. */
+    const tag = e.target && e.target.tagName;
+    if (/INPUT|TEXTAREA|SELECT/.test(tag || '')) return;
+    if (document.querySelector('.modal.open')) return;
     switch (e.code) {   // physical keys: shortcuts work on a Persian layout too
-      case 'Space': case 'KeyR': e.preventDefault(); frameCamera(G.viewSide); break;
-      case 'KeyZ': flipBoard(); break;
+      case 'Space': case 'KeyR':
+        if (tag === 'BUTTON' && e.code === 'Space') return;  // native button activation
+        e.preventDefault(); if (!e.repeat) frameCamera(G.viewSide); break;
+      case 'KeyZ': if (!e.repeat) flipBoard(); break;
       case 'ArrowLeft': e.preventDefault(); orbit(.22, 0); break;
       case 'ArrowRight': e.preventDefault(); orbit(-.22, 0); break;
       case 'ArrowUp': e.preventDefault(); orbit(0, -.12); break;
       case 'ArrowDown': e.preventDefault(); orbit(0, .12); break;
       case 'Equal': case 'NumpadAdd': zoom(.88); break;
       case 'Minus': case 'NumpadSubtract': zoom(1.14); break;
-      case 'KeyU': undo(); break;
-      case 'KeyY': redo(); break;
-      case 'KeyL': $('logDrawer').classList.toggle('open'); break;
-      case 'KeyS': toggleSpeedPop(); break;
-      case 'KeyF': toggleFullscreen(); break;
+      case 'KeyU': if (!e.repeat) undo(); break;
+      case 'KeyY': if (!e.repeat) redo(); break;
+      case 'KeyL': if (!e.repeat) $('logDrawer').classList.toggle('open'); break;
+      case 'KeyS': if (!e.repeat) toggleSpeedPop(); break;
+      case 'KeyF': if (!e.repeat) toggleFullscreen(); break;
     }
   });
 }
