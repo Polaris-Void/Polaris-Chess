@@ -413,6 +413,110 @@ transition:transform .15s,box-shadow .15s}
  .pc-ava{width:30px;height:30px;flex-basis:30px}
  #dock{inset-block-end:max(8px,env(safe-area-inset-bottom))}
 }
+
+/* ── Phone chrome fix: player cards / turn banner / toolbar / dock ──
+   Root cause of the clipped cards: the last mobile rule pinned #players to
+   width:162px while an earlier rule made it a horizontal row, so the second
+   card lived inside an overflow-x:auto strip and was cut off; and the
+   captured-pieces glyphs were one unbreakable inline-flex text run, so a
+   long capture list (+16) overflowed the card instead of wrapping.
+   This block is last in the cascade on purpose and supersedes the layered
+   mobile rules above for the game chrome only. Gameplay untouched. */
+
+/* captured glyphs wrap inside the card at every size; +N stays one unit */
+.pc-cap{display:block;overflow-wrap:anywhere;word-break:break-all;letter-spacing:.5px}
+.pc-cap b{margin-inline-start:4px;white-space:nowrap}
+/* clock in flow at the end of the name row — never absolutely over the name */
+.pc-top{min-width:0;position:static}
+.pc-name{min-width:0;flex:0 1 auto}
+.pc-turn{flex:none}
+.pc-clock{position:static;margin-inline-start:auto;flex:none}
+.pc{min-width:0;position:relative}
+#players{width:192px;max-width:calc(100vw - 28px)} /* 178px ellipsised "Black" beside a 12:34 clock */
+
+@media (max-width:760px),(max-height:540px){
+ /* toolbar: real touch targets, separators gone, labels stay icon-only */
+ #topbar{gap:6px;padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+ .tools{gap:4px}
+ .tsep{display:none}
+ .ib{min-width:44px;height:44px;padding:0 6px}
+ .ib .lbl{display:none}
+ #btnLang{min-width:44px;padding-inline:2px}
+ #langLbl{font-size:11px}
+ #btnSpeed{min-width:44px}
+ #btnSpeed svg{display:none} /* "1×" label alone fits the 44px target */
+ /* turn banner: one line, ellipsised, always above the cards */
+ #banner{inset-block-start:calc(var(--tbh,60px) + 8px);max-width:calc(100vw - 16px);
+  min-height:36px;padding:6px 12px;font-size:12.5px;line-height:1.35}
+ /* player cards: full-width row of two equal cards, nothing scroll-clipped */
+ #players{inset-inline:8px;inset-block-start:calc(var(--tbh,60px) + 50px);
+  width:auto;max-width:640px;margin-inline:auto;flex-direction:row;gap:6px;
+  overflow:visible;touch-action:auto}
+ .pc{flex:1 1 0;min-width:0;padding:6px 8px;gap:7px;border-radius:13px}
+ .pc-ava{width:32px;height:32px;flex:0 0 32px;border-radius:10px}
+ .pc-ava svg{width:21px;height:21px}
+ .pc-name{font-size:14.5px}
+ .pc-sub{display:none}
+ .pc-cap{display:block;font-size:13px;line-height:1.25;letter-spacing:0;min-height:0}
+ .pc-clock{font-size:12.5px;padding:2px 6px}
+ /* dock: one row of equal targets (portrait grid below), capped + centred */
+ #dock{flex-wrap:nowrap;gap:6px;padding-inline:8px;max-width:680px;margin-inline:auto;
+  inset-block-end:max(8px,env(safe-area-inset-bottom))}
+ .dock-btn{flex:1 1 0;min-width:0;min-height:44px;padding:8px 6px;font-size:12.5px;
+  border-radius:13px;justify-content:center;white-space:nowrap}
+ .dock-btn svg{display:none}
+ #movePill{flex:0 0 44px;min-width:44px;height:44px;font-size:17px}
+ #toast{inset-block-end:64px;max-width:calc(100vw - 24px);text-align:center}
+ /* lobby sheet fits under the (possibly two-row) header, never clipped */
+ #lobby .lobby-card{max-height:calc(100svh - var(--tbh,60px) - 28px)}
+}
+/* narrow portrait: header becomes a 7-column grid (brand spans 2), so the
+   toolbar wraps into exactly two rows at 320–430 instead of three;
+   dock becomes a 3×2 grid of equal targets. At 320 the columns are 40px
+   wide × 44px high; from 360 up every target is at least 44×44. */
+@media (max-width:560px){
+ #topbar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:4px;padding-block:6px;align-items:center}
+ .brand{grid-column:span 2;min-width:0;gap:5px}
+ .brand-text{min-width:0}
+ #brandTitle{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .logo-mark{width:30px;height:30px}
+ .tools{display:contents}
+ #dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .dock-btn{flex:none}
+ #movePill{flex:none;min-width:0;width:auto}
+ #toast{inset-block-end:112px}
+}
+@media (max-width:380px){
+ .pc-cap{font-size:12px}
+ .dock-btn{font-size:12px;padding-inline:4px}
+ /* name + clock must both fit a 149px card: the turn dot becomes a badge
+    on the avatar corner instead of taking name-row width */
+ .pc-ava{width:30px;height:30px;flex-basis:30px}
+ .pc-name{font-size:14px}
+ .pc-clock{font-size:12px;padding:2px 5px}
+ .pc-turn{position:absolute;inset-block-start:5px;inset-inline-start:33px;z-index:1}
+}
+/* short landscape (incl. 568×320): keep the header on one row — targets
+   stay 44px high, width eases to 40px only where 44 cannot fit one row */
+@media (max-height:540px){
+ #banner{min-height:34px;inset-block-start:calc(var(--tbh,52px) + 6px)}
+ #players{inset-block-start:calc(var(--tbh,52px) + 46px)}
+ .pc{padding:5px 8px}
+ .pc-ava{width:30px;height:30px;flex-basis:30px}
+ .pc-cap{font-size:12.5px}
+}
+@media (max-height:540px) and (max-width:620px){
+ #topbar{gap:4px;padding-inline:6px}
+ .tools{gap:2px}
+ .ib{min-width:40px}
+ #btnLang{min-width:40px}
+ #btnSpeed{min-width:40px}
+ .brand{gap:4px}
+ .logo-mark{width:26px;height:26px}
+ #brandTitle{font-size:15px}
+ .dock-btn{font-size:12px;padding-inline:4px}
+}
 </style>
 </head>
 <body data-phase="lobby">
